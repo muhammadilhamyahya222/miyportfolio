@@ -5,7 +5,8 @@ order: 1
 caption: "Untasoft"
 tags: "Astro, TSX, Redesign, Cloudflare Turnstile"
 text: "Redesigned the untasoft.com company profile website using Astro and TSX, focusing on a modern interface, full interactivity, and secure forms."
-image: "/img/projects/untasoft.png"
+image: "/img/projects/untasoft-1.png"
+image2: "/img/projects/untasoft-2.png"
 url: "https://untasoft.com"
 ---
 

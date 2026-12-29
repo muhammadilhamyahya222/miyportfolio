@@ -5,7 +5,8 @@ order: 2
 caption: "Course Scheduler"
 tags: "Laravel, MySQL, Genetic Algorithm"
 text: "My final project: cutting university faculty timetabling from 2 weeks to ~3 minutes with automated conflict-free scheduling."
-image: "/img/projects/genetic-schedule.png"
+image: "/img/projects/genetic-1.png"
+image2: "/img/projects/genetic-2.png"
 url: "https://github.com/muhammadilhamyahya222/genetic-algorithm-schedule"
 ---
 

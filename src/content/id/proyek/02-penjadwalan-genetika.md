@@ -5,7 +5,8 @@ order: 2
 caption: "Course Scheduler"
 tags: "Laravel, MySQL, Genetic Algorithm"
 text: "Proyek skripsi: mempercepat penyusunan jadwal kuliah fakultas dari 2 minggu menjadi ~3 menit secara otomatis dan bebas bentrok."
-image: "/img/projects/genetic-schedule.png"
+image: "/img/projects/genetic-1.png"
+image2: "/img/projects/genetic-2.png"
 url: "https://github.com/muhammadilhamyahya222/genetic-algorithm-schedule"
 ---
 

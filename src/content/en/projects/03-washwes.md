@@ -5,7 +5,8 @@ order: 3
 caption: "Washwes"
 tags: "Laravel, Midtrans, WhatsApp API"
 text: "A laundry service website with online/offline ordering, Midtrans, and WhatsApp API—ranked Top 3 out of 10+ teams at NF Academy."
-image: "/img/projects/washwes.png"
+image: "/img/projects/washwes-1.png"
+image2: "/img/projects/washwes-2.png"
 url: "https://github.com/muhammadilhamyahya222/genetic-algorithm-schedule"
 ---
 

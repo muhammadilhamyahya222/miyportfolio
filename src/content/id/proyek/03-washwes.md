@@ -5,7 +5,8 @@ order: 3
 caption: "Washwes"
 tags: "Laravel, Midtrans, WhatsApp API"
 text: "Website layanan laundry dengan pemesanan online/offline, Midtrans, dan WhatsApp API—masuk 3 besar dari 10+ kelompok di final project NF Academy."
-image: "/img/projects/washwes.png"
+image: "/img/projects/washwes-1.png"
+image2: "/img/projects/washwes-2.png"
 url: "https://github.com/muhammadilhamyahya222/genetic-algorithm-schedule"
 ---
 
