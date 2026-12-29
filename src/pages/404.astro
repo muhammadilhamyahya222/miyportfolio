@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { getPage, locales } from "../lib/i18n";
+const bahasa = await Promise.all((["en", "id"] as const).map(async (lang) => ({ lang, ...(await getPage(lang)).d.notfound })));
+---
+
+<Base lang="en" title="404" description={bahasa[0].title}>
+   {bahasa.map((b) => (
+      <main class="hilang" lang={b.lang} data-bahasa={b.lang} hidden={b.lang !== "en"}>
+         <strong>404</strong>
+         <h1>{b.title}</h1>
+         <p>{b.text}</p>
+         <a class="tombol" href={locales[b.lang]}>
+            {b.button}
+         </a>
+      </main>
+   ))}
+   <script is:inline>
+      if (location.pathname.startsWith("/id"))
+         document.querySelectorAll("[data-bahasa]").forEach((el) => {
+            el.hidden = el.dataset.bahasa !== "id";
+         });
+   </script>
+</Base>

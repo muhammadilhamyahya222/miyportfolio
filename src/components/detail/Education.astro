@@ -1,0 +1,15 @@
+---
+import DetailLayout from "../../layouts/DetailLayout.astro";
+import { getPage, pasangan, type Lang } from "../../lib/i18n";
+interface Props {
+   lang: Lang;
+   slug: string;
+}
+const { lang, slug } = Astro.props;
+const { d } = await getPage(lang);
+const item = d.education.cards.find((x) => x.slug === slug)!;
+---
+
+<DetailLayout lang={lang} title={item.name} subtitle={item.period} image={item.image} lain={await pasangan("education", item.key)} section="education">
+   <item.Content />
+</DetailLayout>

@@ -1,0 +1,20 @@
+---
+import DetailLayout from "../../layouts/DetailLayout.astro";
+import { getPage, pasangan, type Lang } from "../../lib/i18n";
+interface Props {
+   lang: Lang;
+   slug: string;
+}
+const { lang, slug } = Astro.props;
+const { d } = await getPage(lang);
+const item = d.projects.find((x) => x.slug === slug)!;
+---
+
+<DetailLayout lang={lang} title={item.caption} subtitle={item.text} image={item.image} lain={await pasangan("projects", item.key)} section="work">
+   <item.Content />
+   {item.url && (
+      <a class="tombol" href={item.url} target="_blank" rel="noopener">
+         {d.detail.visit} ↗
+      </a>
+   )}
+</DetailLayout>

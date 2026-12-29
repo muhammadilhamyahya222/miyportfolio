@@ -1,0 +1,80 @@
+---
+import Base from "./Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { getPage, locales, tautan, type Lang } from "../lib/i18n";
+interface Props {
+   lang: Lang;
+   title: string;
+   subtitle: string;
+   image: string;
+   lain: Record<Lang, string>;
+   section: "work" | "education" | "experience";
+}
+const { lang, title, subtitle, image, lain, section } = Astro.props;
+const { d } = await getPage(lang);
+const riwayat = (jenis: "education" | "experience") => ({
+   judul: d.detail[jenis],
+   jenis,
+   isi: d[jenis].cards
+      .toReversed()
+      .slice(0, 4)
+      .map((x) => [x.slug, x.name, x.period]),
+});
+const samping = [{ judul: d.detail.projects, jenis: "projects" as const, isi: d.projects.slice(0, 4).map((x) => [x.slug, x.caption, x.tags]) }, riwayat("experience"), riwayat("education")];
+---
+
+<Base lang={lang} title={`${title} | ${d.brand}`} description={subtitle}>
+   <Header lang={lang} brand={d.brand} menu={d.menu} cta={d.cta} nav={d.nav} lain={lain} />
+   <main class="detail">
+      <header>
+         <a class="tombol" href={`${locales[lang]}#${section}`}>
+            ← {d.detail.back}
+         </a>
+         <h1>{title}</h1>
+         <p>{subtitle}</p>
+      </header>
+      <div class="isi-detail">
+         <article>
+            <img src={image} alt={title} />
+            <slot />
+         </article>
+         <aside tabindex="0">
+            {samping.map((s) => (
+               <section>
+                  <h2>{s.judul}</h2>
+                  <ul>
+                     {s.isi.map(([id, nama, ket]) => (
+                        <li>
+                           <a href={tautan(lang, s.jenis, id)}>
+                              <strong>{nama}</strong>
+                              <small>{ket}</small>
+                           </a>
+                        </li>
+                     ))}
+                  </ul>
+               </section>
+            ))}
+         </aside>
+      </div>
+   </main>
+   <Footer lang={lang} links={d.contact} />
+</Base>
+
+<script>
+   const hp = matchMedia("(max-width: 899px)");
+   const main = document.querySelector("main.detail");
+   const wa = document.querySelector<HTMLElement>(".wa");
+
+   function atur() {
+      const naik = main ? Math.max(0, innerHeight - main.getBoundingClientRect().bottom) : 0;
+      document.body.classList.toggle("turun", scrollY > 40);
+      if (!wa) return;
+      wa.classList.toggle("kecil", hp.matches);
+      wa.style.translate = `0 ${-naik}px`;
+   }
+
+   addEventListener("scroll", atur, { passive: true });
+   addEventListener("resize", atur);
+   atur();
+</script>

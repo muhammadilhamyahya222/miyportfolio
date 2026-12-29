@@ -1,0 +1,8 @@
+---
+import Project from "../../../components/detail/Project.astro";
+import { jalur } from "../../../lib/i18n";
+
+export const getStaticPaths = async () => (await jalur("projects"))("id");
+---
+
+<Project lang="id" slug={Astro.params.slug!} />

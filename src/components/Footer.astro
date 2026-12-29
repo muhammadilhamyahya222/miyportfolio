@@ -1,0 +1,19 @@
+---
+import ContactForm from "./ContactForm.astro";
+import type { Lang } from "../lib/i18n";
+interface Props {
+   lang: Lang;
+   links: { label: string; href: string }[];
+}
+const { lang, links } = Astro.props;
+---
+
+<footer id="contact">
+   <h2>{lang === "id" ? "Ayo ngobrol" : "Let's talk"}</h2>
+   <ContactForm lang={lang} to={links.find((l) => l.href.startsWith("mailto:"))?.href.slice(7) ?? ""} />
+   <nav>
+      {links.map((l) => (
+         <a href={l.href}>{l.label}</a>
+      ))}
+   </nav>
+</footer>

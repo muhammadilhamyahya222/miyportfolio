@@ -1,0 +1,8 @@
+---
+import Education from "../../../components/detail/Education.astro";
+import { jalur } from "../../../lib/i18n";
+
+export const getStaticPaths = async () => (await jalur("education"))("id");
+---
+
+<Education lang="id" slug={Astro.params.slug!} />

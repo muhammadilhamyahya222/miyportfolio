@@ -1,0 +1,57 @@
+---
+import { siWhatsapp } from "simple-icons";
+import { locales, type Lang } from "../lib/i18n";
+interface Props {
+   lang: Lang;
+   brand: string;
+   menu: string;
+   cta: string;
+   nav: { label: string; href: string }[];
+   lain?: Record<Lang, string>;
+}
+const nomor = "6281230103784";
+const label = "Chat WhatsApp";
+const { lang, brand, menu, cta, nav, lain } = Astro.props;
+const awalan = lain ? locales[lang] : "";
+---
+
+<a class="logo" href={locales[lang]}>
+   <img src="/img/logo.svg" alt={brand} width="45" height="58" />
+</a>
+<button class="burger" popovertarget="menu" aria-label={menu}>
+   <i></i>
+   <i></i>
+</button>
+<aside id="menu" popover>
+   <button popovertarget="menu" popovertargetaction="hide" aria-label="x">
+      x
+   </button>
+   <nav>
+      {nav.map((n) => (
+         <a href={awalan + n.href}>{n.label}</a>
+      ))}
+   </nav>
+   <div>
+      {Object.entries(locales).map(([l, href]) => (
+         <a href={lain ? lain[l as Lang] : href} aria-current={l === lang ? "page" : undefined}>
+            {l.toUpperCase()}
+         </a>
+      ))}
+   </div>
+</aside>
+<a class="wa" href={`https://wa.me/${nomor}`} target="_blank" rel="noopener" aria-label={label}>
+   <span class="isi-wa">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+         <path d={siWhatsapp.path} />
+      </svg>
+      <span class="teks-wa">{label}</span>
+   </span>
+</a>
+<script>
+   const wa = document.querySelector(".wa");
+   if (matchMedia("(prefers-reduced-motion: reduce)").matches && !document.querySelector(".detail")) {
+      addEventListener("scroll", () => wa?.classList.toggle("kecil", scrollY > innerHeight * 0.8), { passive: true });
+   }
+   const menu = document.getElementById("menu");
+   menu?.querySelector("nav")?.addEventListener("click", () => menu.hidePopover());
+</script>

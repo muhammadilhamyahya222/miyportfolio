@@ -1,0 +1,25 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { getPage, type Lang } from "../lib/i18n";
+interface Props {
+   lang: Lang;
+}
+const { d } = await getPage(Astro.props.lang);
+---
+
+<section id="certificates" class="wrap">
+   <SectionHead {...d.certificates} />
+   <ul class="sertifikat">
+      {d.certificates.cards.map((c) => (
+         <li>
+            <img src={c.image} alt={c.issuer} loading="lazy" />
+            <div>
+               <h3>{c.title}</h3>
+               <p>{c.issuer}</p>
+               <p>{c.credential}</p>
+               <small>{c.period}</small>
+            </div>
+         </li>
+      ))}
+   </ul>
+</section>

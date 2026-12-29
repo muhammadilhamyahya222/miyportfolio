@@ -1,0 +1,16 @@
+---
+import Flags from "./Flags.astro";
+interface Props {
+   text: string;
+   image: string;
+}
+const { text, image } = Astro.props;
+---
+
+<section class="pin quote" data-scroll="pin">
+   <div class="screen">
+      <img src={image} alt="" loading="lazy" />
+      <p>{text}</p>
+      <Flags mode="out" />
+   </div>
+</section>

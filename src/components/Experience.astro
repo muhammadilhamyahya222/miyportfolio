@@ -1,0 +1,30 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { getPage, tautan, type Lang } from "../lib/i18n";
+interface Props {
+   lang: Lang;
+}
+const { lang } = Astro.props;
+const { d } = await getPage(lang);
+---
+
+<section id="experience" class="wrap">
+   <SectionHead {...d.experience} />
+   <div class="jendela">
+      <ol class="pengalaman">
+         {d.experience.cards.map((c) => (
+            <li>
+               <time>{c.period}</time>
+               <div>
+                  <h3>{c.name}</h3>
+                  <p>{c.text}</p>
+                  <a class="baca" href={tautan(lang, "experience", c.slug)}>
+                     {d.detail.more} →
+                  </a>
+               </div>
+               <img src={c.image} alt="" loading="lazy" />
+            </li>
+         ))}
+      </ol>
+   </div>
+</section>

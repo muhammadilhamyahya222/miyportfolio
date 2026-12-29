@@ -1,0 +1,52 @@
+---
+const endpoint = "https://formspree.io/f/mleqgjdj";
+interface Props {
+   lang: string;
+   to: string;
+}
+const { lang, to } = Astro.props;
+const t =
+   lang === "id"
+      ? { name: "Nama", email: "Email", message: "Pesan", send: "Kirim", ok: "Pesan terkirim. Terima kasih!", fail: "Gagal mengirim. Coba lagi." }
+      : { name: "Name", email: "Email", message: "Message", send: "Send", ok: "Message sent. Thank you!", fail: "Could not send. Please try again." };
+---
+
+<form class="form" data-endpoint={endpoint} data-to={to} data-ok={t.ok} data-fail={t.fail}>
+   <label>
+      {t.name}
+      <input name="name" autocomplete="name" required />
+   </label>
+   <label>
+      {t.email}
+      <input name="email" type="email" autocomplete="email" required />
+   </label>
+   <label>
+      {t.message}
+      <textarea name="message" rows="1" required data-lenis-prevent></textarea>
+   </label>
+   <button type="submit">{t.send}</button>
+   <p role="status"></p>
+</form>
+<script>
+   document.addEventListener("submit", async (e) => {
+      const form = e.target as HTMLFormElement;
+      if (!form.matches(".form")) return;
+      e.preventDefault();
+      const data = new FormData(form);
+      const { endpoint, to, ok, fail } = form.dataset;
+      if (!endpoint) {
+         const isi = `${data.get("message")}\n\n${data.get("name")} (${data.get("email")})`;
+         location.href = `mailto:${to}?subject=${encodeURIComponent(`Portfolio: ${data.get("name")}`)}&body=${encodeURIComponent(isi)}`;
+         return;
+      }
+      const status = form.querySelector('[role="status"]')!;
+      try {
+         const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+         if (!res.ok) throw new Error();
+         form.reset();
+         status.textContent = ok!;
+      } catch {
+         status.textContent = fail!;
+      }
+   });
+</script>

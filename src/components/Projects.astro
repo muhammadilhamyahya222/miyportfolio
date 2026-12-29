@@ -1,0 +1,88 @@
+---
+import { getPage, tautan, type Lang } from "../lib/i18n";
+import SectionHead from "./SectionHead.astro";
+interface Props {
+   lang: Lang;
+}
+const { lang } = Astro.props;
+const { d } = await getPage(lang);
+const items = d.projects;
+const button = d.sections.work.button;
+const utama = items.filter((g) => g.featured);
+---
+
+<div id="work" class="wrap">
+   <SectionHead {...d.sections.work} />
+</div>
+
+<section class="proyek">
+   {utama.map((g) => (
+      <article class="fitur">
+         <div class="fitur-teks">
+            <p class="sub">{g.tags}</p>
+            <h3>{g.caption}</h3>
+            <p>{g.text}</p>
+            <a class="tombol" href={tautan(lang, "projects", g.slug)}>
+               {button} →
+            </a>
+         </div>
+         <div class="fitur-foto">
+            <img src={g.image} alt={g.caption} loading="lazy" />
+            <img class="mini" src={g.image2 ?? g.image} alt="" loading="lazy" />
+         </div>
+      </article>
+   ))}
+</section>
+
+<script>
+   import { gsap } from "gsap";
+
+   const KOLOM = 5;
+   const batas = gsap.utils.clamp(0, 1);
+
+   function undakan(masuk: number, keluar: number) {
+      const atas: string[] = [];
+      const bawah: string[] = [];
+      for (let i = 0; i < KOLOM; i++) {
+         const b = 100 - batas(keluar * 1.6 - (KOLOM - 1 - i) * 0.15) * 100;
+         const a = Math.min(b, 100 - batas(masuk * 1.6 - (KOLOM - 1 - i) * 0.15) * 100);
+         const kiri = (i * 100) / KOLOM;
+         const kanan = ((i + 1) * 100) / KOLOM;
+         atas.push(`${i ? kiri + 2 : 0}% ${a}%`, `${i < KOLOM - 1 ? kanan + 2 : 100}% ${a}%`);
+         bawah.unshift(`${i < KOLOM - 1 ? kanan - 2 : 100}% ${b}%`, `${i ? kiri - 2 : 0}% ${b}%`);
+      }
+      return `polygon(${[...atas, ...bawah].join(",")})`;
+   }
+
+   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const proyek = [...document.querySelectorAll<HTMLElement>(".fitur")];
+      const tegak = matchMedia("(orientation: portrait), (max-width: 799px), (max-height: 500px) and (max-width: 999px)");
+      const foto = proyek.map((el) => el.querySelector<HTMLElement>(".fitur-foto")!);
+      const teks = proyek.map((el) => el.querySelector<HTMLElement>(".fitur-teks")!);
+      const akhir = proyek.length - 1;
+
+      gsap.ticker.add(() => {
+         const posisi = proyek.map((el) => el.getBoundingClientRect().top);
+         const masuk = posisi.map((atas) => batas((innerHeight - atas) / innerHeight));
+         posisi.forEach((atas, i) => {
+            const diam = (i === 0 && atas > 0) || (i === akhir && atas < 0) ? 0 : -atas;
+            foto[i].style.translate = `0 ${diam}px`;
+            const datang = i === 0 ? 1 : batas(masuk[i] * 1.7 - 0.7);
+            const pergi = i < akhir ? batas(masuk[i + 1] * 1.7) : 0;
+            foto[i].style.clipPath = undakan(datang, pergi);
+            const t = teks[i].style;
+            if (tegak.matches) {
+               const muncul = i === 0 ? 1 : batas(masuk[i] * 2 - 1);
+               const hilang = i < akhir ? batas(masuk[i + 1] * 2) : 0;
+               const tampak = muncul * (1 - hilang);
+               t.translate = `0 ${diam + (1 - muncul) * 32 - hilang * 32}px`;
+               t.opacity = String(tampak);
+               t.visibility = tampak > 0.01 ? "visible" : "hidden";
+               proyek[i].querySelector<HTMLElement>(".mini")!.style.translate = "";
+            } else {
+               t.translate = t.opacity = t.visibility = "";
+            }
+         });
+      });
+   }
+</script>

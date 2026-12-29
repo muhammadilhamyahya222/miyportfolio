@@ -1,0 +1,8 @@
+---
+import Experience from "../../../components/detail/Experience.astro";
+import { jalur } from "../../../lib/i18n";
+
+export const getStaticPaths = async () => (await jalur("experience"))("id");
+---
+
+<Experience lang="id" slug={Astro.params.slug!} />

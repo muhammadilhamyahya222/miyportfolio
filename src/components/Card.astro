@@ -1,0 +1,21 @@
+---
+interface Props {
+   title: string;
+   text: string;
+   image: string;
+   href?: string;
+   more?: string;
+}
+const { title, text, image, href, more } = Astro.props;
+---
+
+<article class="card">
+   <img src={image} alt="" loading="lazy" />
+   <h3>{title}</h3>
+   <p>{text}</p>
+   {href && (
+      <a class="baca" href={href}>
+         {more} →
+      </a>
+   )}
+</article>

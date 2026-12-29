@@ -1,0 +1,53 @@
+---
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { getPage, type Lang } from "../lib/i18n";
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import Stats from "./Stats.astro";
+import Quote from "./Quote.astro";
+import Experience from "./Experience.astro";
+import Education from "./Education.astro";
+import Certificates from "./Certificates.astro";
+import SectionHead from "./SectionHead.astro";
+import Projects from "./Projects.astro";
+import OtherProjects from "./OtherProjects.astro";
+import Footer from "./Footer.astro";
+
+interface Props {
+   lang: Lang;
+}
+const { lang } = Astro.props;
+const { d, about } = await getPage(lang);
+const { Content } = await render(about);
+---
+
+<Base lang={lang} title={d.title} description={d.description}>
+   <Header lang={lang} brand={d.brand} menu={d.menu} cta={d.cta} nav={d.nav} />
+   <main>
+      <Hero {...d.hero} />
+      <section id="about" class="wrap">
+         <SectionHead {...d.about} />
+         <div class="about">
+            <img src={d.about.image} alt="" />
+            <div>
+               <Content />
+            </div>
+         </div>
+      </section>
+      <div class="wrap">
+         <SectionHead {...d.sections.stats} />
+      </div>
+      <Stats columns={d.stats} />
+      <Quote {...d.quote} />
+      <Education lang={lang} />
+      <Experience lang={lang} />
+      <Projects lang={lang} />
+      <OtherProjects lang={lang} />
+      <Certificates lang={lang} />
+      <div class="wrap">
+         <SectionHead {...d.sections.contact} />
+      </div>
+   </main>
+   <Footer lang={lang} links={d.contact} />
+</Base>

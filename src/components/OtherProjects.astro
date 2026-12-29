@@ -1,0 +1,25 @@
+---
+import { getPage, tautan, type Lang } from "../lib/i18n";
+import SectionHead from "./SectionHead.astro";
+interface Props {
+   lang: Lang;
+}
+const { lang } = Astro.props;
+const { d } = await getPage(lang);
+const lainnya = d.projects.filter((g) => !g.featured);
+---
+
+<section id="other" class="wrap">
+   <SectionHead {...d.sections.work.other} />
+   <ul class="lainnya">
+      {lainnya.map((g) => (
+         <li>
+            <h3>
+               <a href={tautan(lang, "projects", g.slug)}>{g.caption} →</a>
+            </h3>
+            <p>{g.text}</p>
+            <small>{g.tags}</small>
+         </li>
+      ))}
+   </ul>
+</section>

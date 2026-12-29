@@ -1,0 +1,31 @@
+---
+import "../styles/global.css";
+import { locales, type Lang } from "../lib/i18n";
+interface Props {
+   lang: Lang;
+   title: string;
+   description: string;
+}
+const { lang, title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>{title}</title>
+      <link rel="icon" type="image/png" href="/img/logo.svg" />
+      <meta name="description" content={description} />
+      {Object.entries(locales).map(([l, href]) => (
+         <link rel="alternate" hreflang={l} href={href} />
+      ))}
+      <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Manrope:wght@400;700&display=swap" rel="stylesheet" />
+   </head>
+   <body>
+      <slot />
+      <script>
+         import "../scripts/scroll";
+      </script>
+   </body>
+</html>

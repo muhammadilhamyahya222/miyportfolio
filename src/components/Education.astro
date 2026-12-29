@@ -1,0 +1,19 @@
+---
+import SectionHead from "./SectionHead.astro";
+import Card from "./Card.astro";
+import { getPage, tautan, type Lang } from "../lib/i18n";
+interface Props {
+   lang: Lang;
+}
+const { lang } = Astro.props;
+const { d } = await getPage(lang);
+---
+
+<section id="education" class="wrap">
+   <SectionHead {...d.education} />
+   <div class="rail">
+      {d.education.cards.map((c) => (
+         <Card title={c.period} text={`${c.name}. ${c.text}`} image={c.image} more={d.detail.more} href={tautan(lang, "education", c.slug)} />
+      ))}
+   </div>
+</section>

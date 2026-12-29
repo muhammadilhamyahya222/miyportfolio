@@ -1,0 +1,22 @@
+---
+interface Props {
+   columns: { heading: string; items: { label: string; value: string }[] }[];
+}
+const { columns } = Astro.props;
+---
+
+<section id="stats" class="wrap stats">
+   {columns.map((c) => (
+      <article class="panel" data-scroll>
+         <h2>{c.heading}</h2>
+         <dl>
+            {c.items.map((i) => (
+               <div>
+                  <dt>{i.label}</dt>
+                  <dd>{i.value}</dd>
+               </div>
+            ))}
+         </dl>
+      </article>
+   ))}
+</section>

@@ -1,0 +1,16 @@
+---
+interface Props {
+   mode?: "in" | "out";
+}
+const { mode = "in" } = Astro.props;
+const rows = 10;
+---
+
+<div class={`flags ${mode}`} aria-hidden="true">
+   {Array.from({ length: rows }, (_, r) => (
+      <div>
+         <i style={`--d:${0.08 + (rows - 1 - r) * 0.045}`}></i>
+         <i style={`--d:${0.08 + (rows - 1 - r) * 0.045 + (r % 2 ? -0.05 : 0.1)}`}></i>
+      </div>
+   ))}
+</div>
